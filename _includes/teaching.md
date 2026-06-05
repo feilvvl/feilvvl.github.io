@@ -1,6 +1,10 @@
-## Teaching
+<section class="section-block compact-block" id="teaching">
+  <div class="section-heading">
+    <h2>Experience</h2>
+  </div>
 
-
-<ul style="margin:0 0 5px;">
-  <li>2024, Algorithm Design and Analysis, Teaching Assistant.</li>
-</ul>
+  <div class="mini-card">
+    <strong>Algorithm Design and Analysis</strong>
+    <p>Teaching Assistant, 2024</p>
+  </div>
+</section>
