@@ -1,10 +1,4 @@
-<section class="section-block compact-block" id="service">
-  <div class="section-heading">
-    <h2>Service</h2>
-  </div>
-
-  <div class="mini-card">
-    <strong>Conference Reviewer</strong>
-    <p>IEEE VIS 2025</p>
-  </div>
+<section class="activity-section" id="service">
+  <h3>Conference Reviewing</h3>
+  <p>IEEE VIS 2025, IEEE VIS 2026, IEEE PacificVis 2027, ACM IUI 2027</p>
 </section>

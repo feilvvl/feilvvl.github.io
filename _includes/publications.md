@@ -7,8 +7,8 @@
     {% for link in site.data.publications.main %}
     <article class="publication-card">
       {% if link.image %}
-      <a class="publication-media" href="{{ link.page | default: link.pdf }}" target="_blank" rel="noopener">
-        <img src="{{ link.image }}" alt="{{ link.title }} teaser">
+      <a class="publication-media" href="{{ link.page | default: link.pdf }}" target="_blank" rel="noopener" aria-label="{{ link.title | escape }}">
+        <img src="{{ link.image }}" alt="" loading="lazy">
       </a>
       {% endif %}
 
@@ -17,7 +17,12 @@
           <a href="{{ link.pdf }}" target="_blank" rel="noopener">{{ link.title }}</a>
         </h3>
         <p class="authors">{{ link.authors }}</p>
-        <p class="venue">{{ link.conference }}</p>
+        <p class="venue">
+          {% if link.ccf_rank %}
+          <span class="publication-rank">{{ link.ccf_rank | escape }}</span>
+          {% endif %}
+          <span>{{ link.conference }}</span>
+        </p>
 
         <div class="publication-links">
           {% if link.pdf %}
