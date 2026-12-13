@@ -190,7 +190,7 @@ h3 a:hover { color: var(--blue); }
 .grid .publication-card { display: block; padding: 0; border-top: none; }
 .grid .publication-media { display: block; width: 100%; margin-bottom: 15px; }
 .grid .publication-media img { aspect-ratio: 2.2; }
-footer { display: flex; justify-content: center; padding: 25px; }
+footer { display: flex; justify-content: flex-end; padding: 25px var(--inset); }
 footer a { font-size: 14px; font-weight: 500; gap: 6px; color: var(--muted); }
 
 @media (max-width: 1060px) {
@@ -268,7 +268,6 @@ footer a { font-size: 14px; font-weight: 500; gap: 6px; color: var(--muted); }
   .hero::before { background-size: auto 168px; mask-image: linear-gradient(black 92px, transparent 168px); }
   .avatar { width: 24vw; }
   .role { font-size: 15px; }
-  .role a { white-space: nowrap; }
   .contacts a { font-size: 12px; padding: 8px 2.5vw; gap: 5px; }
   .contacts { gap: 6px; }
   .tags { margin-top: 14px; }
