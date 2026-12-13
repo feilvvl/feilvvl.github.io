@@ -12,7 +12,7 @@
     <article class="publication-card">
       {% if link.image %}
       <a class="publication-media" href="{{ link.page | default: link.pdf }}" target="_blank" rel="noopener" aria-label="{{ link.title | escape }}">
-        <img src="{{ link.thumbnail | default: link.image }}" alt="" loading="lazy">
+        <img src="{{ link.thumbnail | default: link.image }}" alt="" loading="lazy" decoding="async" fetchpriority="low">
       </a>
       {% endif %}
 

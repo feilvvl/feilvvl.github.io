@@ -8,6 +8,7 @@ main:
     code: "https://github.com/hnu-vis/ParametricDualProjection"
     # page: "https://ieeexplore.ieee.org/document/10988674"
     image: ./assets/img/hybridlens.png
+    thumbnail: ./assets/img/hybridlens-preview.webp
     # notes: To be appear
    
 
@@ -32,6 +33,7 @@ main:
     code: "https://github.com/hnu-vis/DataCrafter"
     page: "https://ieeexplore.ieee.org/document/10988674"
     image: ./assets/img/datacrafter.png
+    thumbnail: ./assets/img/datacrafter-preview.webp
     # notes: To be appear
 
     
@@ -44,6 +46,7 @@ main:
     # code: https://github.com/MrGiovanni/ContinualLearning
     page: "https://www.jcad.cn/cn/article/Y2024/I3/321"
     image: ./assets/img/cadcg.jpg
+    thumbnail: ./assets/img/cadcg-preview.webp
     # notes: Early Accept
 
   

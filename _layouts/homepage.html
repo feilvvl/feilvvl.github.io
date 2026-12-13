@@ -7,13 +7,20 @@
     <meta name="description" content="{{ site.description | escape }}">
     <meta name="keywords" content="{{ site.keywords | escape }}">
     {% if site.canonical %}<link rel="canonical" href="{{ site.canonical }}">{% endif %}
-    <link rel="icon" href="{{ site.avatar }}" type="image/jpeg">
+    <link rel="icon" href="./assets/img/portrait-icon.png" type="image/png">
     <script>
       const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
       const followSystem = {{ site.auto_dark_mode | jsonify }};
       let preference;
       try { preference = localStorage.getItem('appearance'); } catch {}
       document.documentElement.dataset.theme = preference || (followSystem && systemTheme.matches ? 'dark' : 'light');
+      const scene = document.createElement('link');
+      scene.rel = 'preload';
+      scene.as = 'image';
+      scene.fetchPriority = 'high';
+      scene.href = document.documentElement.dataset.theme === 'dark'
+        ? './assets/img/lake-night.webp' : './assets/img/lake.webp';
+      document.head.appendChild(scene);
     </script>
     <link rel="stylesheet" href="./assets/css/homepage.css">
     <script defer src="./assets/js/homepage.js"></script>
