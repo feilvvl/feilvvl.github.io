@@ -1,72 +1,67 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'en-US' }}">
   <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
+    <title>{{ site.title }} | {{ site.affiliation }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ site.description | escape }}">
-    <title>{{ site.title }} | {{ site.affiliation }}</title>
-    {% if site.keywords %}
     <meta name="keywords" content="{{ site.keywords | escape }}">
-    {% endif %}
-    {% if site.canonical %}
-    <link rel="canonical" href="{{ site.canonical }}">
-    {% endif %}
-    <link rel="icon" href="{{ site.avatar | relative_url }}" type="image/jpeg">
-    <link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}">
+    {% if site.canonical %}<link rel="canonical" href="{{ site.canonical }}">{% endif %}
+    <link rel="icon" href="{{ site.avatar }}" type="image/jpeg">
+    <script>
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+      const followSystem = {{ site.auto_dark_mode | jsonify }};
+      let preference;
+      try { preference = localStorage.getItem('appearance'); } catch {}
+      document.documentElement.dataset.theme = preference || (followSystem && systemTheme.matches ? 'dark' : 'light');
+    </script>
+    <link rel="stylesheet" href="./assets/css/homepage.css">
+    <script defer src="./assets/js/homepage.js"></script>
   </head>
-  <body{% if site.auto_dark_mode %} class="system-theme"{% endif %} id="top">
+  <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="site-bar">
-        <a class="site-name" href="#top">{{ site.title }}</a>
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#about">About</a>
+    {% include icons.html %}
+    <div class="page" id="about">
+      <header class="toolbar">
+        <nav aria-label="Primary navigation">
+          <a href="#about" aria-current="location">About</a>
           <a href="#news">News</a>
           <a href="#publications">Publications</a>
           <a href="#education">Education</a>
           <a href="#awards">Awards</a>
           <a href="#activities">Activities</a>
         </nav>
-      </div>
-    </header>
-
-    <main class="site-shell" id="main">
-      <section class="hero" aria-labelledby="profile-name">
-        <div class="hero-content">
-          <div class="profile">
-            {% if site.avatar %}
-            <img class="avatar" src="{{ site.avatar | relative_url }}" alt="" width="104" height="104">
-            {% endif %}
-            <div>
-              <h1 id="profile-name">{{ site.title }}</h1>
-              <p class="profile-meta">
-                {{ site.position }}{% if site.position and site.affiliation %} · {% endif %}{{ site.affiliation }}
-              </p>
-            </div>
+        <button class="theme" type="button" aria-label="Switch appearance" hidden>
+          <svg class="moon" aria-hidden="true"><use href="#moon"/></svg>
+          <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+        </button>
+      </header>
+      <main id="main">
+        <div class="hero">
+          {% if site.avatar %}
+          <img class="avatar" width="160" height="160" src="{{ site.avatar }}" alt="{{ site.title }} portrait" fetchpriority="high">
+          {% endif %}
+          <div class="identity">
+            <h1>{{ site.title }}</h1>
+            <p class="role">{{ site.position }} at <a href="https://www.hnu.edu.cn/">{{ site.affiliation }}</a></p>
+            <p class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Changsha, China</p>
           </div>
-          <div class="profile-actions">
+          <div class="contacts">
             {% if site.email %}
-            <a class="primary-action" href="mailto:{{ site.email }}">Email</a>
+            <a class="email" href="mailto:{{ site.email }}"><svg aria-hidden="true"><use href="#mail"/></svg>{{ site.email }}</a>
             {% endif %}
             {% if site.google_scholar %}
-            <a href="{{ site.google_scholar }}" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
+            <a href="{{ site.google_scholar | escape }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#cap"/></svg>Scholar</a>
             {% endif %}
             {% if site.github_link %}
-            <a href="{{ site.github_link }}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="{{ site.github_link }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
             {% endif %}
-            {% if site.cv_link %}
-            <a href="{{ site.cv_link }}" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
-            {% endif %}
+            {% if site.cv_link %}<a href="{{ site.cv_link }}" target="_blank" rel="noopener">CV</a>{% endif %}
           </div>
         </div>
-      </section>
-
-      {{ content }}
-    </main>
-
-    <footer class="site-footer">
-      <span>{{ site.title }}</span>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-    </footer>
+        <div class="content">{{ content }}</div>
+      </main>
+      <footer><a href="#top">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
+    </div>
   </body>
 </html>

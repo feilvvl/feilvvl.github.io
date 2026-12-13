@@ -20,6 +20,7 @@ main:
     # code: "https://github.com/hnu-vis/ParametricDualProjection"
     page: "https://dl.acm.org/doi/10.1145/3746027.3755356"
     image: ./assets/img/reweighting.png
+    thumbnail: ./assets/img/reweighting-preview.webp
     # notes: To be appear
     
   - title: "Human-Guided Image Generation for Small-Scale Training Datasets Expansion"

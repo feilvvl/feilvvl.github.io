@@ -1,6 +1,10 @@
 <section class="section-block" id="publications">
   <div class="section-heading">
-    <h2>Publications</h2>
+    <h2><svg aria-hidden="true"><use href="#book"/></svg>Publications</h2>
+    <div class="views" role="group" aria-label="Publication layout" hidden>
+      <button type="button" aria-pressed="true" aria-label="List view" data-view="list"><svg aria-hidden="true"><use href="#list"/></svg></button>
+      <button type="button" aria-pressed="false" aria-label="Grid view" data-view="grid"><svg aria-hidden="true"><use href="#grid"/></svg></button>
+    </div>
   </div>
 
   <div class="publications">
@@ -8,7 +12,7 @@
     <article class="publication-card">
       {% if link.image %}
       <a class="publication-media" href="{{ link.page | default: link.pdf }}" target="_blank" rel="noopener" aria-label="{{ link.title | escape }}">
-        <img src="{{ link.image }}" alt="" loading="lazy">
+        <img src="{{ link.thumbnail | default: link.image }}" alt="" loading="lazy">
       </a>
       {% endif %}
 
